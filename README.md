@@ -15,29 +15,37 @@ Salesforce DX workspace prepared for the TAAK live technical assessment.
 | Component | API name / configuration | Purpose |
 | --- | --- | --- |
 | Custom object | `ChallengeUser__c` | Stores challenge user records. |
-| Custom field | `Url__c` — Text(255) | Stores the associated URL. |
+| Custom field | `Link__c` — Text(255) | Stores the associated URL. |
 | Record type (optional) | `TAAK` | Organizes challenge records. |
 | Lightning app (optional) | TAAK | Dedicated Lightning Experience workspace. |
 | Custom tab (optional) | Challenge Users | Access to challenge records. |
 
-The table documents the intended environment configuration. The initial archive contains a Salesforce DX scaffold; the org-specific metadata has not yet been retrieved. No challenge solution is included in this baseline.
+The table documents the intended environment configuration. The default branch contains the Salesforce DX scaffold. The Challenge base branch contains the retrieved development metadata. No challenge solution is included in this baseline.
 
 ## Getting started
 
-From the repository root, authenticate your development org:
+From the repository root, authenticate to your Salesforce Developer Edition org. Sign in with your Developer Edition user in the browser and authorize the CLI.
 
-```bash
-sf org login web --alias taak-dev --set-default
+```powershell
+sf org login web --instance-url https://login.salesforce.com --alias taak-dev --set-default
 sf org open --target-org taak-dev
 ```
 
-Create the required object and field in Setup if they do not already exist, then retrieve their metadata:
+If OAuth reports that port `1717` is in use, identify the process in PowerShell. If it is an earlier Salesforce CLI login, cancel it with Ctrl+C in its terminal and retry.
 
-```bash
-sf project retrieve start --metadata CustomObject:ChallengeUser__c --target-org taak-dev
+```powershell
+Get-NetTCPConnection -LocalPort 1717 -State Listen -ErrorAction SilentlyContinue |
+    Select-Object -ExpandProperty OwningProcess -Unique |
+    ForEach-Object { Get-Process -Id $_ }
 ```
 
-Retrieve optional application, tab, layout and Home page metadata using their actual API names from the org, if applicable. Review the retrieved files before committing. The supplied manifest is a generic scaffold, not a complete environment manifest.
+Retrieve the challenge metadata after it exists in the org.
+
+```powershell
+sf project retrieve start --manifest manifest/package.xml --target-org taak-dev
+```
+
+The Challenge base manifest selects the object, field, record type, custom tabs, and `TAAK_Admin` permission set. Switch to `taak/feature/001-Challenge-base` to use that manifest.
 
 After metadata has been retrieved or implemented, deploy it to the intended development org:
 
@@ -50,7 +58,7 @@ sf project deploy start --source-dir force-app --target-org taak-dev
 ```text
 force-app/main/default/   Salesforce metadata
 config/                   Scratch org configuration
-manifest/package.xml      Initial metadata manifest
+manifest/package.xml      Metadata retrieval manifest
 scripts/                  Sample Apex and SOQL scripts
 sfdx-project.json          Salesforce DX project settings
 package.json              Local development tooling
