@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>TAAK</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Grants access to the TAAK Salesforce application and its associated objects, fields, and resources required for the technical assessment.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ChallengeUser__c.Link__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>TAAK Admin</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>true</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>ChallengeUser__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <recordTypeVisibilities>
+        <recordType>ChallengeUser__c.TAAK</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</PermissionSet>

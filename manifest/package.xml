@@ -1,36 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>*</members>
-        <name>ApexClass</name>
+        <members>ChallengeUser__c.Link__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>ChallengeUser__c</members>
+        <name>CustomObject</name>
     </types>
     <types>
         <members>*</members>
-        <name>ApexComponent</name>
+        <name>CustomTab</name>
     </types>
     <types>
-        <members>*</members>
-        <name>ApexPage</name>
-    </types>
-    <types>
-        <members>*</members>
-        <name>ApexTestSuite</name>
-    </types>
-    <types>
-        <members>*</members>
-        <name>ApexTrigger</name>
-    </types>
-    <types>
-        <members>*</members>
-        <name>AuraDefinitionBundle</name>
-    </types>
-    <types>
-        <members>*</members>
+        <members>profile</members>
+        <members>welcome</members>
         <name>LightningComponentBundle</name>
     </types>
     <types>
-        <members>*</members>
-        <name>StaticResource</name>
+        <members>TAAK_Admin</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>ChallengeUser__c.TAAK</members>
+        <name>RecordType</name>
     </types>
     <version>53.0</version>
 </Package>
