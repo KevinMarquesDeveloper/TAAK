@@ -1,0 +1,232 @@
+
+:host {
+    display: block;
+
+    --taak-black: #1b1b1b;
+    --taak-white: #ffffff;
+    --taak-blue: #159cda;
+    --taak-green: #39b7a0;
+    --taak-magenta: #d91469;
+    --taak-orange: #ef913f;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* MAIN CONTAINER */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    min-height: 280px;
+    padding: 32px;
+
+    border-radius: 8px;
+
+    background: var(--taak-black);
+    color: var(--taak-white);
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+.hero-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+}
+
+.brand {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -4px;
+
+    color: var(--taak-white);
+}
+
+.workspace-label {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* BRAND GRADIENTS */
+
+.gradient {
+    position: absolute;
+
+    border-radius: 50%;
+    filter: blur(65px);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gradient-blue {
+    width: 320px;
+    height: 220px;
+
+    right: -80px;
+    bottom: -160px;
+
+    background: var(--taak-blue);
+    opacity: 0.65;
+}
+
+.gradient-green {
+    width: 520px;
+    height: 250px;
+
+    right: 8%;
+    bottom: -170px;
+
+    background: var(--taak-green);
+    opacity: 0.7;
+}
+
+.gradient-magenta {
+    width: 350px;
+    height: 230px;
+
+    right: 2%;
+    top: -155px;
+
+    background: var(--taak-magenta);
+    opacity: 0.9;
+}
+
+.gradient-orange {
+    width: 230px;
+    height: 280px;
+
+    right: -160px;
+    top: -30px;
+
+    background: var(--taak-orange);
+    opacity: 0.8;
+}
+
+/* WELCOME CONTENT */
+
+.welcome-content {
+    margin-top: 34px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
+h1 {
+    margin: 0;
+
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+
+    color: var(--taak-white);
+}
+
+.description {
+    margin-top: 10px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* FOOTER */
+
+.hero-footer {
+    margin-top: 28px;
+}
+
+.slogan {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 400;
+
+    color: var(--taak-white);
+}
+
+.slogan strong {
+    font-weight: 700;
+}
+
+.hashtag {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        min-height: 250px;
+        padding: 24px;
+    }
+
+    .brand {
+        font-size: 36px;
+    }
+
+    .workspace-label {
+        font-size: 10px;
+    }
+
+    .welcome-content {
+        margin-top: 28px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .slogan {
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero-header {
+        flex-wrap: wrap;
+    }
+
+    .eyebrow {
+        letter-spacing: 1.5px;
+    }
+}

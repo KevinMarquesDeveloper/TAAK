@@ -13,6 +13,11 @@
         <name>CustomTab</name>
     </types>
     <types>
+        <members>profile</members>
+        <members>welcome</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
         <members>TAAK_Admin</members>
         <name>PermissionSet</name>
     </types>

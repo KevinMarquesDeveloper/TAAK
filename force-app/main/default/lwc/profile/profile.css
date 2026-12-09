@@ -1,0 +1,374 @@
+:host {
+    display: block;
+
+    --taak-black: #1b1b1b;
+    --taak-white: #ffffff;
+    --taak-blue: #159cda;
+    --taak-green: #39b7a0;
+    --taak-magenta: #d91469;
+    --taak-orange: #ef913f;
+
+    --profile-text: #202124;
+    --profile-secondary: #646870;
+    --profile-border: #e8eaed;
+
+    --linkedin-blue: #0a66c2;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* MAIN CONTAINER */
+
+.profile {
+    box-sizing: border-box;
+
+    padding: 28px;
+
+    background: var(--taak-white);
+
+    border: 1px solid var(--profile-border);
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--taak-black);
+    color: var(--taak-white);
+
+    border-radius: 8px;
+
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.profile-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: var(--profile-secondary);
+}
+
+h2 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+
+    color: var(--profile-text);
+}
+
+.role {
+    margin: 5px 0 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: var(--profile-secondary);
+}
+
+/* LINKEDIN BUTTON */
+
+.linkedin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    background: var(--taak-white);
+    color: var(--linkedin-blue);
+
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+
+    --slds-c-icon-color-foreground-default: var(--linkedin-blue);
+}
+
+.linkedin-button:hover {
+    background: #eef5fc;
+
+    border-color: var(--linkedin-blue);
+    color: var(--linkedin-blue);
+
+    text-decoration: none;
+}
+
+.linkedin-button:focus-visible {
+    outline: 2px solid var(--linkedin-blue);
+    outline-offset: 3px;
+}
+
+.linkedin-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    background: var(--linkedin-blue);
+    color: var(--taak-white);
+
+    border-radius: 2px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* BRAND DIVIDER */
+
+.brand-divider {
+    height: 3px;
+
+    margin: 22px 0;
+
+    border-radius: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--taak-blue),
+        var(--taak-green),
+        var(--taak-magenta),
+        var(--taak-orange)
+    );
+}
+
+/* DESCRIPTION */
+
+.description {
+    margin: 0;
+
+    max-width: 850px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: var(--profile-secondary);
+}
+
+/* EXPERTISE */
+
+.expertise-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 24px;
+}
+
+.expertise-item {
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #fafbfc;
+
+    border: 1px solid var(--profile-border);
+    border-radius: 6px;
+
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease;
+}
+
+.expertise-item:hover {
+    background: var(--taak-white);
+    border-color: #cbd5e1;
+}
+
+.expertise-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    margin-bottom: 12px;
+
+    border-radius: 6px;
+}
+
+.development {
+    background: rgba(21, 156, 218, 0.09);
+
+    --slds-c-icon-color-foreground-default: var(--taak-blue);
+}
+
+.architecture {
+    background: rgba(57, 183, 160, 0.09);
+
+    --slds-c-icon-color-foreground-default: #278f7d;
+}
+
+.leadership {
+    background: rgba(217, 20, 105, 0.07);
+
+    --slds-c-icon-color-foreground-default: var(--taak-magenta);
+}
+
+.expertise-item h3 {
+    margin: 0 0 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--profile-text);
+}
+
+.expertise-item p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--profile-secondary);
+}
+
+/* FOOTER */
+
+.profile-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--profile-border);
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.skill {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    background: #f5f6f8;
+
+    border: 1px solid var(--profile-border);
+    border-radius: 4px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    color: var(--profile-secondary);
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .profile {
+        padding: 22px;
+    }
+
+    .expertise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .avatar {
+        width: 54px;
+        height: 54px;
+
+        font-size: 20px;
+    }
+
+    .role {
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .profile {
+        padding: 18px;
+    }
+
+    .profile-header {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .linkedin-button {
+        margin-left: auto;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .expertise-item,
+    .linkedin-button {
+        transition: none;
+    }
+}
